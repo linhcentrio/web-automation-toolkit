@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Automation Toolkit</title>
+    <link rel="stylesheet" href="sidepanel.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ═══════ HEADER ═══════ -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="brand-icon">⚡</div>
+            <h1>WAT</h1>
+            <span class="version-badge">v1.0</span>
+        </div>
+        <div class="header-actions">
+            <button id="btn-clear" class="icon-btn" title="Clear all data">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+            </button>
+            <button id="btn-settings" class="icon-btn" title="Settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════ TAB BAR ═══════ -->
+    <nav class="tab-bar">
+        <button class="tab-btn active" data-tab="capture">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Capture</span>
+            <span id="capture-count" class="tab-badge hidden">0</span>
+        </button>
+        <button class="tab-btn" data-tab="workflows">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><path d="M9 14l2 2 4-4"/></svg>
+            <span>Workflows</span>
+        </button>
+        <button class="tab-btn" data-tab="ai">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zM8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <span>AI Agent</span>
+        </button>
+        <button class="tab-btn" data-tab="api-playground">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            <span>API Test</span>
+        </button>
+    </nav>
+
+    <!-- ═══════ TAB CONTENT ═══════ -->
+    <main class="tab-content">
+
+        <!-- ── CAPTURE TAB (Network + Actions merged) ── -->
+        <section id="tab-capture" class="tab-panel active">
+            <!-- Controls -->
+            <div class="panel-controls">
+                <button id="btn-capture-toggle" class="control-btn primary">
+                    <span class="capture-dot recording"></span>
+                    Capturing
+                </button>
+                <div class="capture-filter-group">
+                    <button class="capture-filter active" data-filter="all">All</button>
+                    <button class="capture-filter" data-filter="network">📡 Network</button>
+                    <button class="capture-filter" data-filter="actions">🎬 Actions</button>
+                </div>
+                <button id="btn-analyze" class="control-btn secondary" title="Analyze API endpoints">
+                    🔍 Analyze
+                </button>
+            </div>
+
+            <!-- Unified Stats bar -->
+            <div id="capture-stats" class="stats-bar">
+                <div class="stat"><span class="stat-value" id="stat-total">0</span><span class="stat-label">Requests</span></div>
+                <div class="stat"><span class="stat-value stat-success" id="stat-2xx">0</span><span class="stat-label">2xx</span></div>
+                <div class="stat"><span class="stat-value stat-warning" id="stat-actions">0</span><span class="stat-label">Actions</span></div>
+                <div class="stat"><span class="stat-value" id="stat-avg-time">0ms</span><span class="stat-label">Avg</span></div>
+            </div>
+
+            <!-- Network Request list -->
+            <div id="request-list" class="request-list">
+                <div class="empty-state">
+                    <div class="empty-icon">📡</div>
+                    <p>Mở website để bắt đầu auto-capture</p>
+                    <p class="empty-hint">Network requests + user actions tự động ghi lại</p>
+                </div>
+            </div>
+
+            <!-- Actions list (shown when filter=actions) -->
+            <div id="recorded-actions" class="action-list hidden">
+                <div class="empty-state">
+                    <div class="empty-icon">🎬</div>
+                    <p>Đang tự động capture mọi thao tác</p>
+                    <p class="empty-hint">Click, input, scroll, navigate — tất cả ghi lại tự động</p>
+                </div>
+            </div>
+
+            <!-- Request detail panel -->
+            <div id="request-detail" class="request-detail hidden">
+                <div class="detail-header">
+                    <button id="btn-close-detail" class="icon-btn">✕</button>
+                    <span id="detail-method" class="method-badge">GET</span>
+                    <span id="detail-url" class="detail-url">—</span>
+                </div>
+                <div class="detail-tabs">
+                    <button class="detail-tab active" data-dtab="headers">Headers</button>
+                    <button class="detail-tab" data-dtab="body">Body</button>
+                    <button class="detail-tab" data-dtab="response">Response</button>
+                    <button class="detail-tab" data-dtab="curl">cURL</button>
+                </div>
+                <div id="detail-content" class="detail-body">
+                    <pre id="detail-text"></pre>
+                </div>
+            </div>
+
+            <!-- Analysis results -->
+            <div id="analysis-results" class="analysis-results hidden">
+                <div class="analysis-header">
+                    <h3>🔍 API Endpoints Detected</h3>
+                    <button id="btn-close-analysis" class="icon-btn">✕</button>
+                </div>
+                <div id="analysis-list" class="analysis-list"></div>
+            </div>
+        </section>
+
+        <!-- ── WORKFLOWS TAB ── -->
+        <section id="tab-workflows" class="tab-panel">
+            <div class="panel-controls">
+                <button id="btn-refresh-workflows" class="control-btn secondary" title="Reload saved workflows">
+                    ↻ Refresh
+                </button>
+            </div>
+            <div id="workflow-list" class="workflow-list">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>Chưa có workflow nào</p>
+                    <p class="empty-hint">Dùng AI Agent để build workflow từ network log hoặc record thao tác để lưu workflow mới</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── AI AGENT TAB ── -->
+        <section id="tab-ai" class="tab-panel">
+            <div class="ai-provider-bar">
+                <select id="ai-provider" class="control-select" title="AI Provider">
+                    <option value="gemini-web">Gemini Web (Free)</option>
+                    <option value="gemini-api">Gemini API</option>
+                    <option value="gemini-cli">Gemini CLI (OAuth)</option>
+                    <option value="openai">OpenAI Codex</option>
+                    <option value="openrouter">OpenRouter</option>
+                </select>
+                <span id="ai-status" class="ai-status">⚪ Not configured</span>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button id="btn-auto-analyze" class="quick-action-btn analyze" title="Auto-extract API skills from captured traffic">
+                    ⚡ Auto Analyze
+                </button>
+                <button id="btn-build-workflow" class="quick-action-btn workflow" title="Ask AI to build a reusable workflow">
+                    🔄 Build Workflow
+                </button>
+                <button id="btn-generate-app" class="quick-action-btn generate" title="Ask AI to generate standalone app code">
+                    📱 Generate App
+                </button>
+            </div>
+
+            <!-- Session Info -->
+            <div id="session-info" class="session-info hidden">
+                <div class="session-stat"><span id="session-actions-count">0</span> actions</div>
+                <div class="session-stat"><span id="session-skills-count">0</span> skills</div>
+                <div class="session-stat"><span id="session-network-count">0</span> requests</div>
+            </div>
+
+            <!-- Skill Cards (collapsible) -->
+            <div id="skill-cards-section" class="skill-cards-section hidden">
+                <div class="skill-cards-header" id="btn-toggle-skills">
+                    <span>🎯 Discovered API Skills</span>
+                    <span id="skill-cards-count" class="tab-badge">0</span>
+                    <span class="toggle-arrow">▼</span>
+                </div>
+                <div id="skill-cards-list" class="skill-cards-list"></div>
+            </div>
+
+            <div id="ai-chat" class="chat-container">
+                <div class="empty-state">
+                    <div class="empty-icon">🤖</div>
+                    <p>AI Agent sẵn sàng phân tích</p>
+                    <p class="empty-hint">Nhấn ⚡ Auto Analyze hoặc hỏi trực tiếp</p>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <textarea id="ai-input" class="chat-input" placeholder="Hỏi AI: 'Phân tích API endpoints', 'Tạo workflow từ log'..." rows="2"></textarea>
+                <button id="btn-ai-send" class="control-btn primary" title="Send message to AI">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ── API PLAYGROUND TAB ── -->
+        <section id="tab-api-playground" class="tab-panel">
+            <div class="empty-state">
+                <div class="empty-icon">🧪</div>
+                <p>API Playground</p>
+                <p class="empty-hint">Click vào endpoint từ Network tab để test</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>

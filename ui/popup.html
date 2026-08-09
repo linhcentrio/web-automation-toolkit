@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Automation Toolkit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            width: 320px;
+            background: #0f0f13;
+            color: #e8e8ef;
+            padding: 16px;
+        }
+        .header {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+        }
+        .header .icon { font-size: 24px; }
+        .header h1 {
+            font-size: 16px; font-weight: 700;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header .version { font-size: 10px; color: #5e5e70; }
+        .status-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+        }
+        .status-card {
+            background: #16161d; border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 8px; padding: 10px;
+        }
+        .status-card .label { font-size: 10px; color: #9898a8; margin-bottom: 4px; }
+        .status-card .value {
+            font-size: 18px; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .status-card .value.active { color: #22c55e; }
+        .status-card .value-small { font-size: 12px; color: #9898a8; }
+        .btn {
+            display: block; width: 100%;
+            padding: 10px; border: none; border-radius: 8px;
+            background: #6366f1; color: white;
+            font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+            text-align: center;
+        }
+        .btn:hover { background: #7c7ff4; box-shadow: 0 0 20px rgba(99,102,241,0.25); }
+        .hint {
+            margin-top: 12px; font-size: 11px; color: #5e5e70; text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="icon">⚡</span>
+        <h1>Web Automation Toolkit</h1>
+        <span class="version">v1.0</span>
+    </div>
+
+    <div class="status-grid">
+        <div class="status-card">
+            <div class="label">Network Capture</div>
+            <div class="value active" id="capture-status">Active</div>
+        </div>
+        <div class="status-card">
+            <div class="label">Requests</div>
+            <div class="value" id="request-count">0</div>
+        </div>
+        <div class="status-card">
+            <div class="label">Workflows</div>
+            <div class="value" id="workflow-count">0</div>
+        </div>
+        <div class="status-card">
+            <div class="label">AI Provider</div>
+            <div class="value value-small" id="ai-provider">—</div>
+        </div>
+    </div>
+
+    <button class="btn" id="btn-open-panel">Open Side Panel</button>
+    <p class="hint">Mở Side Panel để sử dụng đầy đủ tính năng</p>
+
+    <script src="popup.js"></script>
+</body>
+</html>

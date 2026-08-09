@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Web Automation Toolkit",
+  "version": "1.0.0",
+  "description": "Network API Inspector • Workflow Recorder • AI Agent — All-in-one web automation toolkit",
+
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "tabs",
+    "scripting",
+    "webRequest",
+    "webNavigation",
+    "debugger",
+    "cookies",
+    "alarms",
+    "notifications"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "side_panel": {
+    "default_path": "ui/sidepanel.html"
+  },
+
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["ui/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
